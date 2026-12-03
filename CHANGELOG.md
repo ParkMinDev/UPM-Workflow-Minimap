@@ -5,6 +5,11 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.16] - 2026-12-03
+
+### Changed
+- Align exact package dependencies to Foundation 12.0.2, UGUI 16.3.1, Workflow-Default 15.0.4.
+
 ## [8.0.15] - 2026-10-31
 
 ### Changed
