@@ -128,7 +128,9 @@ namespace ParkMinDev.UPM.Workflow.Minimap.Components.Actors
 					texture,
 					new Rect(Vector2.zero, pixelSize),
 					new Vector2(0.5f, 0.5f),
-					spritePixelsPerUnit
+					spritePixelsPerUnit,
+					0,
+					SpriteMeshType.FullRect
 				);
 				sprite.name = $"{name} MiniMap";
 				return new SpriteCaptureData(sprite, texture, WorldCenter, _captureWorldSize, pixelSize);
