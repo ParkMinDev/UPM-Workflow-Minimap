@@ -5,6 +5,11 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.0.18] - 2026-12-08
+
+### Changed
+- Copy the captured minimap render texture on the GPU (`Graphics.CopyTexture`) when the platform supports render-texture-to-texture copies, instead of reading pixels back to the CPU and re-uploading them (about 199 ms to 11 ms for a 6400×6400 capture in the editor). Falls back to `ReadPixels` otherwise.
+
 ## [8.0.17] - 2026-12-06
 
 ### Fixed

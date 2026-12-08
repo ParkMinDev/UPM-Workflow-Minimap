@@ -309,12 +309,21 @@ namespace ParkMinDev.UPM.Workflow.Minimap.Components.Actors
 				camera.Render();
 				RenderTexture.active = temporaryTexture;
 
-				texture = new Texture2D(pixelSize.x, pixelSize.y, TextureFormat.RGBA32, false);
+				// GPU에서 바로 복사하면 큰 캡처도 CPU로 읽고 다시 올리는 대기가 없다
+				bool copyOnGpu = (SystemInfo.copyTextureSupport & UnityEngine.Rendering.CopyTextureSupport.RTToTexture) != 0;
+				texture = copyOnGpu
+					? new Texture2D(pixelSize.x, pixelSize.y, temporaryTexture.graphicsFormat, UnityEngine.Experimental.Rendering.TextureCreationFlags.DontInitializePixels)
+					: new Texture2D(pixelSize.x, pixelSize.y, TextureFormat.RGBA32, false);
 				texture.name = $"{name} MiniMap";
 				texture.filterMode = _filterMode;
 				texture.wrapMode = TextureWrapMode.Clamp;
-				texture.ReadPixels(new Rect(Vector2.zero, pixelSize), 0, 0);
-				texture.Apply(false, false);
+				if (copyOnGpu) {
+					Graphics.CopyTexture(temporaryTexture, texture);
+				}
+				else {
+					texture.ReadPixels(new Rect(Vector2.zero, pixelSize), 0, 0);
+					texture.Apply(false, false);
+				}
 				return texture;
 			}
 			catch {
